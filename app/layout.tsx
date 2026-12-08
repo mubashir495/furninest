@@ -90,18 +90,40 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness"],
       "@id": `${siteUrl}/#organization`,
       name: "Luxa Furniture",
+      legalName: "Luxa Furniture Ltd",
       url: siteUrl,
-      logo: `${siteUrl}/logo.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo.png`,
+      },
+      image: `${siteUrl}/logo.png`,
+      description:
+        "Luxa Furniture is a UK furniture retailer offering luxury beds, sofas, dining furniture and contemporary home furnishings.",
+      email: "support@luxafurniture.com",
+      telephone: "+44-7398-178902",
+      priceRange: "££-£££",
+      sameAs: [
+        "https://www.facebook.com/luxafurnitureuk",
+        "https://www.instagram.com/luxafurnitureuk",
+        "https://www.pinterest.com/luxafurnitureuk",
+      ],
       contactPoint: [
         {
           "@type": "ContactPoint",
-          telephone: "+447398178902",
+          telephone: "+44-7398-178902",
+          email: "support@luxafurniture.com",
           contactType: "customer service",
           areaServed: ["GB", "PK"],
-          availableLanguage: "en",
+          availableLanguage: ["English"],
+          hoursAvailable: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:00",
+            closes: "19:00",
+          },
         },
       ],
       address: {
@@ -117,14 +139,32 @@ const organizationSchema = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "Luxa Furniture",
+      inLanguage: "en-GB",
       publisher: {
         "@id": `${siteUrl}/#organization`,
       },
       potentialAction: {
         "@type": "SearchAction",
-        target: `${siteUrl}/shop?q={search_term_string}`,
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+        },
         "query-input": "required name=search_term_string",
       },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#homepage`,
+      url: siteUrl,
+      name: "Luxa Furniture | Luxury Beds, Sofas & Dining Furniture",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      about: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      inLanguage: "en-GB",
+      primaryImageOfPage: `${siteUrl}/logo.png`,
     },
   ],
 };

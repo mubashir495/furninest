@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_INFO = [
-  { icon: Mail, label: 'Email', value: 'support@luxafurniture.com' },
-  { icon: BsWhatsapp, label: `what'sapp`, value: '+447398178902' },
+  { icon: Mail, label: 'Email', value: 'support@luxafurniture.com', href: 'mailto:support@luxafurniture.com' },
+  { icon: BsWhatsapp, label: `what'sapp`, value: '+447398178902', href: 'tel:+447398178902' },
   { icon: MapPin, label: 'Address', value: '85 Great Portland Street, London, W1W 7LT, United Kingdom' },
   { icon: Clock, label: 'Hours', value: 'Mon–Sat, 9am–7pm' },
 ];
@@ -38,7 +38,15 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
-                <p className="font-medium text-primary">{item.value}</p>
+                <p className="font-medium text-primary">
+                  {item.href ? (
+                    <a href={item.href} className="hover:underline">
+                      {item.value}
+                    </a>
+                  ) : (
+                    item.value
+                  )}
+                </p>
               </div>
             </div>
           ))}

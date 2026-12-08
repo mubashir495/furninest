@@ -69,6 +69,31 @@ function getSessionStatus(request: NextRequest): {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const accept = request.headers.get('accept') || '';
+
+  // Content negotiation for agents that prefer a compact Markdown representation.
+  if (pathname === '/' && accept.toLowerCase().includes('text/markdown')) {
+    const markdownUrl = request.nextUrl.clone();
+    markdownUrl.pathname = '/agent/homepage';
+    const response = NextResponse.rewrite(markdownUrl);
+    response.headers.set(
+      'Link',
+      '<https://luxafurniture.com/llms.txt>; rel="related"; type="text/plain", <https://luxafurniture.com/.well-known/mcp/server-card.json>; rel="http://www.w3.org/ns/json-ld#context"; type="application/json"',
+    );
+    response.headers.set('Vary', 'Accept');
+    return response;
+  }
+
+  // Advertise llms.txt and MCP resources on normal homepage responses.
+  if (pathname === '/') {
+    const response = NextResponse.next();
+    response.headers.set(
+      'Link',
+      '<https://luxafurniture.com/llms.txt>; rel="alternate"; type="text/plain", <https://luxafurniture.com/.well-known/mcp/server-card.json>; rel="alternate"; type="application/json"',
+    );
+    response.headers.set('Vary', 'Accept');
+    return response;
+  }
 
   // Forward legacy /admin/login to /auth/login
   if (pathname === '/admin/login') {
@@ -126,6 +151,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
+    '/agent/homepage',
     '/admin/:path*',
     '/dashboard/:path*',
     '/account/:path*',

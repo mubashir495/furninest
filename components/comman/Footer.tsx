@@ -120,11 +120,11 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-primary shrink-0" />
-                <span>+44 (0) 20 7123 4567</span>
+                <a href="tel:+447398178902" className="hover:text-primary transition-colors">+44 7398 178902</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-primary shrink-0" />
-                <span>contact@luxafurniture.co.uk</span>
+                <a href="mailto:support@luxafurniture.com" className="hover:text-primary transition-colors">support@luxafurniture.com</a>
               </li>
             </ul>
             <div className="flex gap-4 mt-8">
